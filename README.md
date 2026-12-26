@@ -42,7 +42,7 @@ tabulated data produced by the [Refined
 IBD](https://faculty.washington.edu/browning/refined-ibd.html) software.
 Haplotype file comes from the output of the
 [Beagle](http://faculty.washington.edu/browning/beagle/beagle.html),
-while phenotype data is represented using an R list.
+while phenotype data is provided either as a saved R list (`.Rda`) or as a `.csv` file.
 
 ## Installation
 
@@ -209,6 +209,24 @@ ibd_data$res # count number of IBD for each SNP location
 #> 133810: 197744198        cont3    44
 #> 133811: 197762623        cont3    44
 #> 133812: 197833758        cont3    44
+```
+
+#### Phenotype CSV file format
+
+In addition to an `.Rda` file, `gwid::case_control()` accepts a `.csv` file with a header row and at least two columns. One column must be named `SampleName` (typically the first column) and contain the sample IDs. Each additional column represents a phenotype (for example, `RA`) with integer status codes `1` for controls and `2` for cases:
+
+``` csv
+SampleName,RA
+S1,1
+S2,1
+S3,1
+S4,2
+```
+
+When passing a `.csv` file to `gwid::case_control()`, provide the phenotype column name as the second argument. Omitting the second argument raises `Error in csv2Rdat(case_control_rda)[[...]] : no index specified`.
+
+``` r
+case_control <- gwid::case_control(case_control_rda = "phenotype.csv", "RA")
 ```
 
 ### `plot` method

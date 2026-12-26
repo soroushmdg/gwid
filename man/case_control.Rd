@@ -20,3 +20,10 @@ and groups. The class of returned object is caco.
 \description{
 Reload saved case-control list file
 }
+\details{
+When \code{case_control_rda} points to a \code{.csv} file, the file
+must include a header row, a \code{SampleName} column containing sample IDs,
+and one or more phenotype columns coded as \code{1} for controls and \code{2}
+for cases. You must pass the phenotype column name as the second argument
+(\code{...}), for example \code{case_control("phenotype.csv", "RA")}.
+}
