@@ -31,6 +31,12 @@ csv2Rdat <- function(name = "", rep = 3) {
 #'
 #' @param ... name of a column (disease name) of csv file.
 #'
+#' @details When \code{case_control_rda} points to a \code{.csv} file, the file
+#' must include a header row, a \code{SampleName} column containing sample IDs,
+#' and one or more phenotype columns coded as \code{1} for controls and \code{2}
+#' for cases. You must pass the phenotype column name as the second argument
+#' (\code{...}), for example \code{case_control("phenotype.csv", "RA")}.
+#'
 #' @return The output will be a list of character vectors include subject names
 #' and groups. The class of returned object is caco.
 #'
